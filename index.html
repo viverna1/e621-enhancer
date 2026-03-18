@@ -31,7 +31,16 @@
             <div class="header-actions">
                 <!-- кнопка папки -->
                 <button id="add-folder-btn" class="header-btn">
-                    <i class="fas fa-folder"></i>
+                    <i class="fas fa-folder" style="position: relative;">
+                        <i class="fas fa-plus"
+                        style="
+                            position: absolute;
+                            top: 50%; left: 50%;
+                            transform: translate(-50%, -40%);
+                            font-size: 10px;
+                            color: #404040;
+                        "></i>
+                    </i>
                 </button>
 
                 <!-- кнопка добавить -->
@@ -43,7 +52,7 @@
         </header>
 
         <ul id="tags-list">
-            <li class="tag-item color-white" style="display: non">
+            <li class="tag-item color-white" style="display: none">
                 <svg class="drag-point" width="25" height="25" viewBox="40 0 10 80">
                     <circle cx="30" cy="20" r="6" fill="#ccc" />
                     <circle cx="30" cy="40" r="6" fill="#ccc" />
@@ -62,7 +71,7 @@
                     <button class="btn delete-btn" title="Delete tag"><i class="fas fa-trash-alt"></i></button>
                 </div>
             </li>
-            <li class="folder-item no-select color-white" style="display: non">
+            <li class="folder-item no-select color-white" style="display: none">
                 <svg class="drag-point" width="25" height="25" viewBox="40 0 10 80">
                     <circle cx="30" cy="20" r="6" fill="#ccc" />
                     <circle cx="30" cy="40" r="6" fill="#ccc" />
@@ -73,11 +82,20 @@
                 </svg>
                 <button class="btn collapse-btn"><i class="fas fa-chevron-down"></i></button>
                 <input type="text" class="tag-name" value="Folder">
+
                 <div class="tag-actions">
-                    <button class="btn color-btn"><div class="color-white"></div></button>
+                    <button class="btn btn-reveal color-btn"><div class="color-white"></div></button>
+
+                    <label class="btn hide-btn">
+                        <input type="checkbox" hidden>
+                        <i class="on fas fa-eye-slash" style="color: rgba(255, 255, 255, 0.3)"></i>
+                        <i class="off fas fa-eye btn-reveal"></i>
+                    </label>
+
                     <button class="btn edit-btn" title="Edit folder name"><i class="fas fa-pen"></i></button>
                     <button class="btn delete-btn" title="Delete folder"><i class="fas fa-trash-alt"></i></button>
                 </div>
+
                 <div class="confirm-actions hide">
                     <button class="btn confirm-btn"><i class="fas fa-check"></i></button>
                     <button class="btn reject-btn"><i class="fas fa-xmark"></i></button>
@@ -138,6 +156,7 @@
         </div>
     </main>
 
+    <!-- Экран ошибки -->
     <section id="error", style="display: none;">
         <header id="error-header">
             <h1 class="title">Sorry. Something went wrong</h1>

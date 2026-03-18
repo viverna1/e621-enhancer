@@ -150,7 +150,7 @@ function formatLink(target) {
 }
 
 // ============= Папки =============
-function createFolderElement(folderName, folderId, isEdit = false) {
+function createFolderElement(folderName, folderId, isEdit = false, checked = false) {
     const folderItem = document.createElement('li');
     folderItem.className = 'folder-item';
     folderItem.id = "folder-item-" + folderId;
@@ -166,10 +166,20 @@ function createFolderElement(folderName, folderId, isEdit = false) {
         </svg>
         <button class="btn collapse-btn"><i class="fas fa-chevron-down"></i></button>
         <input type="text" class="tag-name" value="${folderName}" ${isEdit ? '' : 'readonly'}>
+
         <div class="tag-actions ${isEdit ? 'hide' : ''}">
+            <button class="btn btn-reveal color-btn"><div class="color-white"></div></button>
+
+            <label class="btn hide-btn">
+                <input type="checkbox" hidden ${checked ? 'checked' : ''}>
+                <i class="on fas fa-eye-slash" style="color: rgba(255, 255, 255, 0.3)"></i>
+                <i class="off fas fa-eye btn-reveal"></i>
+            </label>
+
             <button class="btn edit-btn" title="Edit folder name"><i class="fas fa-pen"></i></button>
             <button class="btn delete-btn" title="Delete folder"><i class="fas fa-trash-alt"></i></button>
         </div>
+
         <div class="confirm-actions ${isEdit ? '' : 'hide'}">
             <button class="btn confirm-btn"><i class="fas fa-check"></i></button>
             <button class="btn reject-btn"><i class="fas fa-xmark"></i></button>
@@ -183,6 +193,7 @@ function createFolderElement(folderName, folderId, isEdit = false) {
 function setupFolderEventHandlers(folderItem, folderId, isEdit) {
     const collapseBtn = folderItem.querySelector('.collapse-btn');
     const input = folderItem.querySelector('.tag-name');
+    const hideBtn = folderItem.querySelector('.hide-btn');
     const editBtn = folderItem.querySelector('.edit-btn');
     const deleteBtn = folderItem.querySelector('.delete-btn');
     const dragPoints = folderItem.querySelector('.drag-point');
@@ -191,6 +202,11 @@ function setupFolderEventHandlers(folderItem, folderId, isEdit) {
     // Кнопка свернуть
     collapseBtn.addEventListener('click', () => {
         toggleCollapseFolder(folderId);
+        e621Utils.saveAllData();
+    });
+
+    hideBtn.addEventListener('click', () => {
+        e621Utils.getFolderById(folderId).hidden = hideBtn.querySelector('input').checked;
         e621Utils.saveAllData();
     });
 
@@ -805,7 +821,7 @@ function reloadTags() {
 
         } else if (item.type === "folder") {
             const folder = e621Utils.getFolderById(item.id);
-            createFolderElement(folder.name.trim(), folder.id);
+            createFolderElement(folder.name.trim(), folder.id, false, folder.hidden);
         }
     });
     
@@ -819,11 +835,22 @@ async function initializeApp() {
     // загружаем данные из расширения
     await e621Utils.initData();    
     
-    if (!e621Utils.appData["version"]) {
+    let version = e621Utils.appData["version"]
+    if (!version) {
         setTimeout(() => {
             showError();
         }, 20);
         return;
+    }
+    if (version === "1.1.0" || true) {
+        folders = e621Utils.getFolders();
+        folders.forEach(folder => {
+            if (folder.hidden === undefined) {
+                folder.hidden = false;
+            }
+        });
+        e621Utils.appData["version"] = "1.1.1";
+        await e621Utils.saveAllData();
     }
     
     reloadTags();

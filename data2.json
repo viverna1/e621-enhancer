@@ -1,5 +1,5 @@
 {
-    "version": "1.1.0",
+    "version": "1.1.1",
     "internal": {
         
     },
@@ -18,7 +18,9 @@
         "hide_original_tags": false,
         "hide_e621_tabs": false,
         "hover_art_increase": true,
-        "max_art_height": true
+        "max_art_height": true,
+
+        "debug_mode": true
     },
 
     "tags": [
@@ -34,14 +36,16 @@
             "name": "meta",
             "collapsed": false,
             "tagsId": [1, 2],
-            "colorId": "blue"
+            "colorId": "blue",
+            "hidden": false
         },
         {
             "id": "f2",
             "name": "copyright",
             "collapsed": true,
             "tagsId": [3],
-            "colorId": "white"
+            "colorId": "white",
+            "hidden": false
         }
     ],
     "items": [

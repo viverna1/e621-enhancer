@@ -183,9 +183,23 @@ async function Init() {
         createSidebarSpace();
 
     if (settings["tags_in_e621"]) {
+
         items = e621Utils.getItems().sort((a, b) => a.order - b.order);
 
+        // Убрать теги из скрытых папок
+        hidden_items_id = [];
+        items.filter(item => { return item.type === "folder" }).forEach(folderItem => {
+            folder = e621Utils.getFolderById(folderItem.id);
+            if (folder.hidden) {
+                hidden_items_id = hidden_items_id.concat(folder.tagsId);
+                hidden_items_id.push(folderItem.id);
+            }
+        });
+
         items.forEach(item => {
+            if (hidden_items_id.includes(item.id))
+                return;
+
             if (item.type === "tag")
                 createSidebarTag(e621Utils.getTagById(item.id));
             else {

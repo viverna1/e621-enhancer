@@ -2,7 +2,7 @@
 window.e621Utils = {
 
 appData: {
-    version: "1.1.0",
+    version: "1.1.1",
     internal: {},
     options: {},
     tags: [],
@@ -235,7 +235,8 @@ addFolderToData: async function(folderName, folderId = null) {
         "id": folderId, 
         "name": folderName,
         "collapsed": false,
-        "tagsId": []
+        "tagsId": [],
+        "hidden": false
     });
     this.appData.items.push(this.createItem("folder", folderId));
 },
@@ -557,12 +558,12 @@ initData: async function() {
 const isDebugMode = typeof browser === 'undefined';
 if (isDebugMode) {
     // Для лёгкой отладки
-    window.e621Utils2 = {
+    window.e621Utils = {
     ...window.e621Utils,  // Копируем все старые свойства
     // Перезаписываем нужное
 
     loadJsonData: async function () {
-        const response = await fetch('data.json');
+        const response = await fetch('data2.json');
         this.appData = await response.json();
         return this.appData;
     },

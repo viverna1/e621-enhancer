@@ -127,6 +127,7 @@ main {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     background-color: rgb(var(--current-color, 34,34,34) / var(--alpha-tag));
     transition: background-color 0.2s ease;
+    height: 40px;
 }
 
 .tag-item:hover {
@@ -157,6 +158,8 @@ main {
 
 .tag-actions,
 .confirm-actions {
+    position: absolute;
+    right: 8px;
     flex-shrink: 0;
     flex-grow: 0;
 
@@ -188,6 +191,15 @@ main {
     background-color: rgba(255, 255, 255, 0.2);
 }
 
+.btn-reveal {
+    display: none;
+}
+
+
+.folder-item:hover .btn-reveal {
+    display: flex;
+}
+
 .folder-item {
     display: flex;
     position: relative;
@@ -197,6 +209,7 @@ main {
     background-color: rgb(255, 255, 255, 0.1);
     /* background-color: rgb(var(--current-color, 255, 255, 255) / var(--alpha-folder)); */
     transition: background-color 0.2s ease;
+    height: 30px;
 }
 
 .collapse-btn {
@@ -214,6 +227,26 @@ main {
     height: 18px;
     background-color: rgb(var(--current-color, 0 0 0) / var(--alpha-btn));
 }
+
+/* Скрыть иконку "глаз открыт" когда чекбокс отмечен */
+.hide-btn input:checked + .on {
+    display: inline-block;
+}
+
+/* Показать иконку "глаз закрыт" когда чекбокс отмечен */
+.hide-btn input:checked + .on + .off {
+    display: none;
+}
+
+/* И наоборот */
+.hide-btn .on, .folder-item:not(:hover) .btn-reveal {
+    display: none;
+}
+
+.hide-btn .off {
+    display: inline-block;
+}
+
 
 
 /* Категории тегов */
