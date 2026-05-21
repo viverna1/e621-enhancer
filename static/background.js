@@ -128,8 +128,7 @@ function applyStyles(settings) {
     // 2. Увеличение артов при наведении
     if (settings["hover_art_increase"]) {
         styles += `
-            /* ====== Эффект увеличения артов ====== */
-            .posts-container * {
+            .posts-container *:hover {
                 overflow: visible !important;
             }
             

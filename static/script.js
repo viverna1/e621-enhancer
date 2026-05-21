@@ -842,14 +842,18 @@ async function initializeApp() {
         }, 20);
         return;
     }
-    if (version === "1.1.0" || true) {
+    if (version === "1.1.0") {
         folders = e621Utils.getFolders();
         folders.forEach(folder => {
             if (folder.hidden === undefined) {
                 folder.hidden = false;
             }
-        });
-        e621Utils.appData["version"] = "1.1.1";
+        }); 
+        e621Utils.appData["version"] = "1.1.2";
+        await e621Utils.saveAllData();
+    }
+    if (version === "1.1.1") {
+        e621Utils.appData["version"] = "1.1.2";
         await e621Utils.saveAllData();
     }
     

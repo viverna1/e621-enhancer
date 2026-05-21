@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "e621 Enhancer",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Расширение для улучшения e621/e926: управление тегами, настройки интерфейса и дополнительные инструменты",
   "homepage_url": "https://github.com/viverna1/E621-Enhancer",
   
