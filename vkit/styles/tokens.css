@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --c-bg: #141211;
+  --c-bg-elev: #3A3837;
+  --c-bg-surface: #1b1a18;
+  --c-bg-surface-2: #201f1d;
+  --c-bg-surface-3: #262422;
+  --c-bg-surface-4: #2d2b28;
+
+  --c-text: #f4f2f0;
+  --c-text-muted: #a4a3a1;
+  --c-text-subtle: #787674;
+
+  --c-border: #302e2c;
+  --c-border-strong: #787674;
+  --c-border-soft: #262422;
+
+  --c-accent: #fc7a36;
+  --c-accent-hover: #ff9156;
+  --c-accent-active: #f97316;
+  --c-accent-text: #ff9156;
+  --c-accent-tint: rgb(252 122 54 / 0.18);
+
+  --c-success: #4ade80;
+  --c-danger: #f87171;
+  --c-warn: #fbbf24;
+  --c-muted: #5f6675;
+
+  --hover: rgb(255 255 255 / 0.05);
+  --active: rgb(255 255 255 / 0.1);
+
+  --gap: calc(var(--spacing) * 2);
+}
+
+[data-theme="light"] {
+  /*Стили недоделаны*/
+  --c-bg: #d4d5d5;
+  --c-bg-2: #c0c0c1;
+  --c-text: #1c1e20;
+
+  --c-primary: var(--color-primary-300);
+  --c-accent: #7e838e;
+
+  --c-success: #16a34a;
+  --c-danger: #dc2626;
+  --c-warn: #b45309;
+}
+
+@theme inline {
+  /* Backgrounds */
+  --color-theme-bg: var(--c-bg);
+  --color-theme-bg-elev: var(--c-bg-elev);
+  --color-theme-bg-surface: var(--c-bg-surface);
+  --color-theme-bg-surface-2: var(--c-bg-surface-2);
+  --color-theme-bg-surface-3: var(--c-bg-surface-3);
+  --color-theme-bg-surface-4: var(--c-bg-surface-4);
+
+  /* Text */
+  --color-theme-text: var(--c-text);
+  --color-theme-text-muted: var(--c-text-muted);
+  --color-theme-text-subtle: var(--c-text-subtle);
+
+  /* Borders */
+  --color-theme-border: var(--c-border);
+  --color-theme-border-strong: var(--c-border-strong);
+  --color-theme-border-soft: var(--c-border-soft);
+
+  /* Accent */
+  --color-theme-accent: var(--c-accent);
+  --color-theme-accent-hover: var(--c-accent-hover);
+  --color-theme-accent-active: var(--c-accent-active);
+  --color-theme-accent-text: var(--c-accent-text);
+  --color-theme-accent-tint: var(--c-accent-tint);
+
+  /* Status */
+  --color-intent-success: var(--c-success);
+  --color-intent-danger: var(--c-danger);
+  --color-intent-warn: var(--c-warn);
+  --color-intent-muted: var(--c-muted);
+}
+
+::selection {
+  background-color: color-mix(
+    in oklab,
+    var(--color-brand-500) 30%,
+    transparent
+  );
+  color: var(--color-foreground);
+}
+
+body {
+  background-color: #222222;
+}

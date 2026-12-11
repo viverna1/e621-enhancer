@@ -1,12 +1,12 @@
 :root {
-    --color-tag-general: #ffee95;
-    --color-tag-artist: #f2ac08;
-    --color-tag-contributor: #c0c0c0;
-    --color-tag-copyright: #d0d;
-    --color-tag-character: #0a0;
-    --color-tag-species: #ed5d1f;
-    --color-tag-invalid: #ff3d3d;
-    --color-tag-meta: #fff;
-    --color-tag-lore: #282;
-    --color-tag-pool: wheat;
+  --color-tag-general: #ffee95;
+  --color-tag-artist: #f2ac08;
+  --color-tag-contributor: #c0c0c0;
+  --color-tag-copyright: #d0d;
+  --color-tag-character: #0a0;
+  --color-tag-species: #ed5d1f;
+  --color-tag-invalid: #ff3d3d;
+  --color-tag-meta: #fff;
+  --color-tag-lore: #282;
+  --color-tag-pool: wheat;
 }
